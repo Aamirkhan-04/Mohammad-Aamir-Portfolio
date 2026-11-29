@@ -1,95 +1,136 @@
-# Portfolio Template
+# Mohammad Aamir | Java Full Stack Developer
 
-Red-and-black 3D portfolio (React + Three.js + GSAP). **You only do 3 things.**
+Welcome to my personal portfolio repository. I am a B.Sc. Information Technology student focused on Java Full Stack Development. I enjoy building web applications by connecting backend services, databases, and responsive user interfaces.
+
+This portfolio showcases my technical skills, projects, and development journey.
+
+## About Me
+
+I work with Java, JDBC, Hibernate, Spring Boot, Spring Security, JWT, MySQL, and REST APIs. My focus areas include backend development, database integration, authentication, authorization, and frontend–backend integration.
+
+I am also exploring Microservices architecture to strengthen my backend development skills.
+
+## Tech Stack
+
+### Portfolio Website
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Three.js
+- GSAP
+- Framer Motion
+- Lucide React
+
+### Development Skills
+- Java, JDBC, JavaScript
+- Spring Boot, Spring Security, Spring Data JPA
+- Hibernate, JWT, REST APIs
+- MySQL
+- HTML, CSS, Tailwind CSS
+- Git, GitHub, Maven, Postman
+
+## Featured Projects
+
+### 1. College Voice Assistant Chatbot
+An AI-powered college assistant that supports voice and text interaction. It uses Java, Spring Boot, Spring AI, Groq API, and Deepgram API for intelligent responses and speech processing.
+
+**Technologies:** Java, Spring Boot, Spring AI, Groq API, Deepgram API, React, JavaScript, HTML, CSS
+
+[View Source Code](https://github.com/Aamirkhan-04/College-Assistant-Voice-Chatbot)
+
+### 2. Student Management System
+A backend REST API for managing students, teachers, courses, enrollments, attendance, and academic marks. It implements JWT-based authentication and role-based access control for ADMIN, TEACHER, and STUDENT roles.
+
+**Technologies:** Java, Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, MySQL, Maven
+
+[View Source Code](https://github.com/Aamirkhan-04/student_management_system)
+
+### 3. Note Taker Application
+A Java web application that allows users to create, view, update, and delete notes. It follows MVC architecture using Servlets, JSP, Hibernate, and MySQL.
+
+**Technologies:** Java, Servlet, JSP, Hibernate, MySQL, MVC
+
+[View Source Code](https://github.com/Aamirkhan-04/Note-Taker)
+
+### 4. Customer Support CRM
+A full-stack customer support application for managing customers and support tickets. It includes authentication, ticket management, status updates, search, and filtering.
+
+**Technologies:** Java, Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, MySQL, React
+
+[View Source Code](https://github.com/Aamirkhan-04/customer-support-crm)
+
+## Run Locally
+
+Make sure you have Node.js and npm installed.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Aamirkhan-04/Mohammad-Aamir-Portfolio.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Mohammad-Aamir-Portfolio
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Create a production build:
+
+   ```bash
+   npm run build
+   ```
+
+6. Preview the production build:
+
+   ```bash
+   npm run preview
+   ```
+
+## Project Structure
+
+```text
+Mohammad-Aamir-Portfolio/
+├── public/
+│   ├── assets/
+│   ├── media/
+│   ├── favicon.png
+│   └── robots.txt
+├── src/
+│   ├── components/
+│   ├── data/
+│   │   └── portfolioData.ts
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+└── README.md
+```
+
+## Connect With Me
+
+- **GitHub:** [Aamirkhan-04](https://github.com/Aamirkhan-04)
+- **LinkedIn:** [Mohammad Aamir](https://www.linkedin.com/in/mohammad-aamir-550a0b332/)
+- **Email:** [khanaamir129845@gmail.com](mailto:khanaamir129845@gmail.com)
+
+## Acknowledgements
+
+The visual foundation of this portfolio is adapted from the [Glass Shard Portfolio Template](https://github.com/aswinswag19/Glass_shardportfolio_template), with customized personal content, projects, and assets.
 
 ---
 
-## Step 1 · Generate your hero image in ChatGPT
-
-Open ChatGPT (image generation), **upload a clear photo of your face**, paste this prompt, then save the result as:
-
-`public/assets/hero-red-bg.jpg`
-
-```
-Using the attached photo, create a cinematic 16:9 (1920x1080) portrait of this exact person.
-Keep the face, hairstyle and skin tone identical to the photo.
-- Subject: waist-up, in smart professional clothing, looking at the camera with a calm confident smile.
-- Position: subject on the RIGHT third of the frame. The LEFT two-thirds must stay empty (for website text).
-- Background: deep black-to-crimson swirling smoke, glowing red rim light around the hair and shoulders, tiny floating red embers.
-- Style: dramatic, high contrast, photorealistic, sharp focus, no text, no watermark, no logos.
-```
-
-Optional (About-section photo): upload the same photo again with
-
-```
-Create a 4:5 vertical studio portrait of this exact person, waist-up, smart professional clothing,
-soft dark-red gradient background, sharp and realistic, no text.
-```
-
-Save it as `public/media/profile.webp` (a `.jpg` also works, just tell Claude in Step 2).
-
-Project screenshots: save as `public/assets/thumbnails/project-1-1.jpg`, `project-1-2.jpg`, `project-1-3.jpg`, `project-2-1.jpg` … (1280x720).
-
----
-
-## Step 2 · Let Claude fill in your content
-
-1. Fill in the **About Me** block below (just replace the text).
-2. Open Claude, paste the **prompt**, then paste your About Me, then paste the full contents of `src/data/portfolioData.ts`.
-3. Copy Claude's reply over `src/data/portfolioData.ts`.
-
-### About Me (fill this in)
-
-```
-Name:
-Role / title:
-Email:
-Phone / WhatsApp (with country code, digits only):
-GitHub URL:
-LinkedIn URL:
-Short bio (2-4 sentences, who you are and what you build):
-Technologies you use (for the logo strip):
-Areas of focus (3):
-Top 6 skills + level (Advanced / Proficient):
-Projects (6 or 9). For each: name, one-line subtitle, what it does, tech used, live link, GitHub link:
-Services you offer + prices (5):
-Numbers to show (projects built, technologies, services):
-Loading-screen sentence (a short bold line about what you do):
-```
-
-### Prompt for Claude
-
-```
-I am using a portfolio website template. Below is MY ABOUT ME info, followed by the
-current src/data/portfolioData.ts file.
-
-Rewrite the ENTIRE portfolioData.ts file with my details. Rules:
-- Keep every export name, key, type and the file structure exactly the same. Only change values.
-- Write in first person, confident, concise, no buzzword filler. Improve my wording where needed.
-- HERO.headline is my name in CAPS. SITE.phone is digits only with country code.
-- Projects: 6 or 9 entries, ids in kebab-case, poster set to
-  /assets/thumbnails/project-<n>-1.jpg (n = project order). Keep liveUrl/repoUrl only if I gave them.
-- TECH_STACK: my technologies (names with built-in logos: React, JavaScript, Python, FastAPI, PostgreSQL, Supabase, SQLite, Three.js, GSAP; any other name shows a lettered badge).
-- SKILL_CARDS: exactly 6 cards. SERVICES_PRICING: 5 items. CLIENT_STATS: 3 items.
-- LOADER.redWords must be words that appear in LOADER.statement.
-- If my portrait is a .jpg instead of .webp, set ABOUT.portrait accordingly.
-- Return only the complete file in one code block.
-
-MY ABOUT ME:
-<paste your filled About Me here>
-
-CURRENT FILE:
-<paste src/data/portfolioData.ts here>
-```
-
----
-
-## Step 3 · Run it
-
-```
-npm install
-npm run dev       # preview at http://localhost:5173
-npm run build     # production files in dist/ (upload to Netlify / Vercel / GitHub Pages)
-```
-
-That's it. All text is in `src/data/portfolioData.ts`, all images are in `public/`.
+**Mohammad Aamir**  
+Java Full Stack Developer
