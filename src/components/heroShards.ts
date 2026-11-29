@@ -1,33 +1,57 @@
-/**
- * Geometry + layout helpers for the 3D glass-shard hero.
- * All shard coordinates are normalised (0..1) inside the glass "plate".
- * Shared vertices are what make the shards fit together like a cracked pane.
- */
+
 import * as THREE from 'three';
 
 export type Pt = [number, number];
 
 /* ── shared crack vertices ── */
-const V_TOP_A: Pt = [0.22, 0];
-const V_TOP_B: Pt = [0.515, 0];
-const V_TOP_C: Pt = [0.84, 0];
-const V_BOT_A: Pt = [0.34, 1];
-const V_BOT_B: Pt = [0.865, 1];
-const V_MID_A: Pt = [0.385, 0.72];
-const V_MID_B: Pt = [0.48, 0.62];
-const V_MID_C: Pt = [0.716, 0.49]; // the "centre" of the crack star
 
-/** The five shards that tile the plate. */
+// Keep all major glass cracks away from the portrait's face.
+const V_TOP_A: Pt = [0.22, 0];
+const V_TOP_B: Pt = [0.49, 0];
+
+const V_BOTTOM_A: Pt = [0.34, 1];
+const V_BOTTOM_B: Pt = [0.86, 1];
+
+const V_CRACK_HUB: Pt = [0.42, 0.78];
+
+/** Four glass shards with the face area kept unobstructed. */
 export const SHARD_POLYGONS: Pt[][] = [
-  [[0, 0], V_TOP_A, V_MID_B, V_MID_A, V_BOT_A, [0, 1]],
-  [V_TOP_A, V_TOP_B, V_MID_C, V_MID_B],
-  [V_TOP_B, V_TOP_C, V_MID_C],
-  [V_TOP_C, [1, 0], [1, 1], V_BOT_B, V_MID_C],
-  [V_MID_A, V_MID_B, V_MID_C, V_BOT_B, V_BOT_A],
+  // Large left glass shard
+  [
+    [0, 0],
+    V_TOP_A,
+    V_CRACK_HUB,
+    V_BOTTOM_A,
+    [0, 1],
+  ],
+
+  // Upper-left glass shard
+  [
+    V_TOP_A,
+    V_TOP_B,
+    V_CRACK_HUB,
+  ],
+
+  // Large right glass shard
+  [
+    V_TOP_B,
+    [1, 0],
+    [1, 1],
+    V_BOTTOM_B,
+    V_CRACK_HUB,
+  ],
+
+  // Bottom glass shard
+  [
+    V_CRACK_HUB,
+    V_BOTTOM_B,
+    V_BOTTOM_A,
+  ],
 ];
 
-/** Vertices on the central crack that gently "breathe" while idle. */
-export const BREATHING_VERTICES: Pt[] = [V_MID_A, V_MID_B, V_MID_C];
+/** Lower-left crack junction gently breathes while idle. */
+export const BREATHING_VERTICES: Pt[] = [V_CRACK_HUB];
+
 
 /** Spring constants for dragged shards. */
 export const SPRING = { stiffness: 85, damping: 14, maxOffsetRatio: 0.12 };

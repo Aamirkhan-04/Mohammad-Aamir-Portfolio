@@ -29,7 +29,7 @@ function useRevealOnScroll(rootRef: React.RefObject<HTMLElement>, selector: stri
     const root = rootRef.current;
     if (!root) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let teardown = () => {};
+    let teardown = () => { };
 
     const setup = () => {
       teardown();
@@ -261,20 +261,49 @@ export const Hero: React.FC = () => {
         /* map the portrait across the whole plate (cover-fit at 16:9) */
         const pos = geo.attributes.position;
         const uv = geo.attributes.uv;
+
         const imgAspect = 16 / 9;
         const plateAspect = plateW / plateH;
+
         let sx = 1;
         let sy = 1;
-        if (plateAspect > imgAspect) sy = imgAspect / plateAspect;
-        else sx = plateAspect / imgAspect;
-        // slide the visible window so the subject stays centred when the plate is narrower than 16:9
-        const shift = sx < 1 ? Math.min(0.5, Math.max(0, (SUBJECT_X - 0.5) / (1 - sx))) : 0;
-        for (let i = 0; i < pos.count; i++) {
-          const u = (pos.getX(i) / plateW + 0.5) * sx + (1 - sx) / 2 + shift * (1 - sx);
-          const v = (pos.getY(i) / plateH + 0.5) * sy + (1 - sy) / 2;
-          uv.setXY(i, Math.min(1, Math.max(0, u)), v);
+
+        if (plateAspect > imgAspect) {
+          sy = imgAspect / plateAspect;
+        } else {
+          sx = plateAspect / imgAspect;
         }
+
+        // Keep the face on the right side.
+        const shift =
+          sx < 1
+            ? Math.min(0.5, Math.max(0, (SUBJECT_X - 0.5) / (1 - sx)))
+            : 0;
+
+        // Align the image to the TOP when the wide hero plate
+        // would otherwise crop the hair and forehead.
+        const offsetY =
+          plateAspect > imgAspect ? 1 - sy : (1 - sy) / 2;
+
+        for (let i = 0; i < pos.count; i++) {
+          const u =
+            (pos.getX(i) / plateW + 0.5) * sx +
+            (1 - sx) / 2 +
+            shift * (1 - sx);
+
+          const v =
+            (pos.getY(i) / plateH + 0.5) * sy +
+            offsetY;
+
+          uv.setXY(
+            i,
+            Math.min(1, Math.max(0, u)),
+            Math.min(1, Math.max(0, v))
+          );
+        }
+
         uv.needsUpdate = true;
+
 
         const mat = baseMaterial.clone();
         mat.onBeforeCompile = tintIridescence;
@@ -521,9 +550,8 @@ export const Hero: React.FC = () => {
       /* copy follows the plate tilt so text feels attached to the glass */
       const copy = copyRef.current;
       if (copy) {
-        copy.style.transform = `perspective(1400px) rotateX(${(-tilt.x * 180) / Math.PI}deg) rotateY(${
-          (tilt.y * 180) / Math.PI
-        }deg) translate3d(${-sp * 140}px, ${-sp * 60}px, ${sp * 80}px)`;
+        copy.style.transform = `perspective(1400px) rotateX(${(-tilt.x * 180) / Math.PI}deg) rotateY(${(tilt.y * 180) / Math.PI
+          }deg) translate3d(${-sp * 140}px, ${-sp * 60}px, ${sp * 80}px)`;
         copy.style.opacity = String(1 - sp * 1.2);
       }
 
@@ -604,12 +632,12 @@ export const Hero: React.FC = () => {
               : { transformOrigin: '50% 50%' }
           }
         >
-          <div className="pl-[6%] pr-6 max-w-[min(44rem,92%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
+          <div className="w-full min-w-0 pl-[6%] pr-6 max-w-[min(34rem,48%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
             <div data-hero-copy className="flex flex-col gap-2 sm:gap-3.5">
               <span className="text-[#ff2a3b] font-bold uppercase text-[11px] sm:text-xs md:text-sm tracking-[0.25em]">
                 {HERO.eyebrow}
               </span>
-              <h1 className="text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight leading-[0.88] uppercase drop-shadow-md">
+              <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl 2xl:text-8xl font-black tracking-tight leading-[0.9] uppercase drop-shadow-md max-w-full">
                 {HERO.headline}
               </h1>
               <div className="flex items-center gap-2 sm:gap-3 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl uppercase tracking-wider mt-0.5">

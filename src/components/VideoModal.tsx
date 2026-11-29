@@ -72,9 +72,9 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onNavi
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.25 }}
-            className="glass glass-strong relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-[#ff334b]/35 shadow-2xl shadow-red-950/50"
+            className="glass glass-strong relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-y-auto rounded-3xl border-[#ff334b]/35 shadow-2xl shadow-red-950/50"
           >
-            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-5 py-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-white/[0.04] px-5 py-3.5">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="glass-chip-red shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white">{project.category}</span>
                 <h3 className="truncate text-base font-bold text-white">{project.title}</h3>
@@ -108,7 +108,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onNavi
               </div>
             </div>
 
-            <div className="relative flex aspect-video w-full items-center justify-center bg-black">
+            <div className="relative flex aspect-video w-full shrink-0 items-center justify-center overflow-hidden bg-black">
               {project.embedUrl ? (
                 <iframe
                   key={project.id}
@@ -148,7 +148,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ project, onClose, onNavi
               )}
             </div>
 
-            <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center">
+            <div className="flex shrink-0 flex-col items-start justify-between gap-4 border-t border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center">
               <div>
                 <p className="text-sm leading-relaxed text-gray-100 sm:text-base">{project.description ?? `${project.title}, ${project.subtitle}`}</p>
                 {project.tags && project.tags.length > 0 && (

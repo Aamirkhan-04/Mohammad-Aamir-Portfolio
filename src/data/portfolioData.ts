@@ -1,81 +1,149 @@
 /**
- * ╔══════════════════════════════════════════════════════════════╗
- * ║  THE ONLY FILE YOU NEED TO EDIT FOR TEXT CONTENT             ║
- * ║  (images live in /public – see README.md)                    ║
- * ╚══════════════════════════════════════════════════════════════╝
+ * Mohammad Aamir — Personal Portfolio Data
+ * Keep all animation and component logic unchanged.
  */
 
 /* ───────────── 1. BASIC INFO ───────────── */
 export const SITE = {
-  name: 'Your Name', // shown in navbar, footer, hero, about
-  pageTitle: 'Your Name – Your Role', // browser tab title
-  role: 'Your Role', // footer subtitle
-  email: 'you@example.com',
-  // digits only, with country code, no + or spaces (e.g. 919876543210)
-  phone: '910000000000',
-  whatsappMessage: 'Hi, I visited your portfolio and would like to get in touch.',
+  name: 'Mohammad Aamir',
+  pageTitle: 'Mohammad Aamir – Java Full Stack Developer',
+  role: 'Java Full Stack Developer',
+  email: 'khanaamir129845@gmail.com',
   available: true,
 };
 
-/* ───────────── 2. HERO (top of page) ───────────── */
+/* ───────────── 2. HERO ───────────── */
 export const HERO = {
-  eyebrow: 'YOUR PROFESSION • YOUR SPECIALITY',
-  headline: 'YOUR NAME', // big text, use CAPS
-  roles: ['YOUR ROLE ONE', 'YOUR ROLE TWO'] as [string, string],
-  tagline: 'One sentence about what you do and the value you bring.',
+  eyebrow: 'JAVA FULL STACK DEVELOPER • SPRING BOOT',
+  headline: 'MOHAMMAD AAMIR',
+  roles: ['JAVA FULL STACK DEVELOPER', 'SPRING BOOT DEVELOPER'] as [string, string],
+  tagline:
+    'Building complete web applications by connecting Java-based backend services, databases and responsive user interfaces.',
   primaryButton: 'EXPLORE MY WORK',
-  secondaryButton: 'Get In Touch',
-  image: '/assets/hero-red-bg.jpg', // 1920x1080, subject on the RIGHT side
-  imageAlt: 'Portrait of Your Name',
-  imagePosition: '69% center', // CSS object-position fallback
+  secondaryButton: 'GET IN TOUCH',
+  image: '/assets/hero-red-bg.png',
+  imageAlt: 'Portrait of Mohammad Aamir against a red background',
+  imagePosition: '69% 20%',
 };
 
 /* ───────────── 3. LOADING SCREEN ───────────── */
 export const LOADER = {
-  statement: 'YOUR ONE LINE STATEMENT GOES RIGHT HERE',
-  redWords: ['STATEMENT', 'HERE'], // words highlighted in red
+  statement: 'BUILDING FULL STACK APPLICATIONS WITH JAVA',
+  redWords: ['FULL STACK', 'JAVA'],
 };
 
 /* ───────────── 4. ABOUT ───────────── */
 export const ABOUT = {
-  eyebrow: 'Your Role · Your Field · Your Strength',
-  portrait: '/media/profile.webp', // 4:5 portrait photo
-  portraitAlt: 'Portrait of Your Name',
-  portraitCaption: 'Your Title', // small red text under the name on the photo
+  eyebrow: 'B.SC. IT STUDENT · JAVA FULL STACK DEVELOPMENT',
+  portrait: '/media/profile.png',
+  portraitAlt: 'Portrait of Mohammad Aamir',
+  portraitCaption: 'JAVA FULL STACK DEVELOPER',
+
   paragraphs: [
-    'First paragraph: who you are and what you do, in one or two sentences.',
-    'Second paragraph: what you care about, how you work, or what you are looking for.',
+    'I am a B.Sc. Information Technology student focused on Java Full Stack Development and building complete web applications by connecting backend services, databases and frontend interfaces.',
+
+    'I work with Java, JDBC, Hibernate, Spring Boot, Spring Security, JWT, MySQL and REST APIs. I enjoy building applications with clean architecture, database integration, authentication, input validation and reliable exception handling. I am also exploring Microservices architecture to strengthen my backend development skills.',
   ],
-  technologies: ['Skill One', 'Skill Two', 'Skill Three', 'Skill Four', 'Skill Five', 'Skill Six'],
-  focus: ['Focus Area One', 'Focus Area Two', 'Focus Area Three'],
+
+  technologies: [
+    'Java',
+    'Hibernate',
+    'Spring Boot',
+    'Spring Security',
+    'JWT',
+    'Microservices',
+    'MySQL',
+  ],
+
+  focus: [
+    'Java Full Stack Development',
+    'Backend & API Development',
+    'Frontend–Backend Integration',
+    'Database Integration',
+    'Authentication & Authorization',
+  ],
 };
 
-/* ───────────── 5. SOCIAL LINKS (footer) ───────────── */
+/* ───────────── 5. SOCIAL LINKS ───────────── */
 export const SOCIALS = [
-  { id: 'github', label: 'GitHub', href: 'https://github.com/your-username' },
-  { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/your-username' },
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/Aamirkhan-04',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/mohammad-aamir-550a0b332/',
+  },
 ] as const;
 
-/* ───────────── 6. TECHNICAL SKILLS (6 cards look best) ───────────── */
-export const SKILL_CARDS: { name: string; category: string; level: string }[] = [
-  { name: 'Skill One', category: 'Tool A · Tool B', level: 'Advanced' },
-  { name: 'Skill Two', category: 'Tool A · Tool B', level: 'Advanced' },
-  { name: 'Skill Three', category: 'Tool A · Tool B', level: 'Proficient' },
-  { name: 'Skill Four', category: 'Tool A · Tool B', level: 'Proficient' },
-  { name: 'Skill Five', category: 'Tool A · Tool B', level: 'Proficient' },
-  { name: 'Skill Six', category: 'Tool A · Tool B', level: 'Proficient' },
+/* ───────────── 6. TECHNICAL SKILLS ───────────── */
+export const SKILL_CARDS: {
+  name: string;
+  category: string;
+  level: string;
+}[] = [
+    {
+      name: 'Java Development',
+      category:
+        'Core Java · OOP · Collections · Exception Handling · Java 8',
+      level: 'Core Skills',
+    },
+    {
+      name: 'Backend Development',
+      category:
+        'Spring Framework · Spring Boot · Spring MVC · Spring Data JPA · Hibernate · REST APIs',
+      level: 'Hands-on',
+    },
+    {
+      name: 'Security & Authentication',
+      category:
+        'Spring Security · JWT · Authentication · Authorization',
+      level: 'Hands-on',
+    },
+    {
+      name: 'Database & Persistence',
+      category:
+        'MySQL · JDBC · Hibernate · JPA · Relational Database Design',
+      level: 'Hands-on',
+    },
+    {
+      name: 'Frontend Development',
+      category:
+        'HTML · CSS · JavaScript · Tailwind CSS',
+      level: 'Fundamentals',
+    },
+    {
+      name: 'Development Tools',
+      category:
+        'Git · GitHub · Maven · VS Code · STS · Eclipse · Postman',
+      level: 'Tools & Workflow',
+    },
+  ];
+
+/* ───────────── 6b. TECH STACK ───────────── */
+export const TECH_STACK: string[] = [
+  'Java',
+  'JDBC',
+  'MySQL',
+  'Hibernate',
+  'Spring Boot',
+  'Spring Data JPA',
+  'Spring Security',
+  'JWT',
+  'Microservices',
+  'JavaScript',
+  'HTML',
+  'CSS',
+  'Tailwind CSS',
+  'Git',
+  'GitHub',
+  'Maven',
+  'Postman',
 ];
 
-/* ───────────── 6b. TECH STACK STRIP (logos under the skills) ─────────────
- * Use names with a built-in logo: React, JavaScript, Python, FastAPI, PostgreSQL,
- * Supabase, SQLite, Three.js, GSAP. Any other name still shows as a lettered badge. */
-export const TECH_STACK: string[] = ['React', 'JavaScript', 'Python', 'PostgreSQL', 'Three.js', 'GSAP'];
-
-/* ───────────── 7. PROJECTS ─────────────
- * Thumbnails: put project-<n>-1.jpg, -2.jpg, -3.jpg in /public/assets/thumbnails/
- * (card cycles through 1-3). Set poster to the "-1.jpg" file.
- * Add liveUrl / repoUrl to show "View Live" / "View Code" buttons.
- * 6 or 9 projects fill the 3D grid best. */
+/* ───────────── 7. PROJECTS ───────────── */
 export interface Project {
   id: string;
   title: string;
@@ -94,84 +162,174 @@ export interface Project {
 
 export const PORTFOLIO_PROJECTS: Project[] = [
   {
-    id: 'project-one',
+    id: 'college-voice-assistant',
     kind: 'software',
-    title: 'Project One',
-    subtitle: 'One-line subtitle',
-    category: 'Category One',
-    poster: '/assets/thumbnails/project-1-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
-    // liveUrl: 'https://example.com',
-    // repoUrl: 'https://github.com/your-username/project-one',
+    title: 'College Voice Assistant Chatbot',
+    subtitle: 'AI-powered voice and text-based college assistant',
+    category: 'AI / FULL STACK',
+
+    poster: '/assets/thumbnails/project-1-1.png',
+
+    description:
+      'An AI-powered college assistant that supports voice and text interaction. It uses Java, Spring Boot and Spring AI with Groq API for intelligent responses and Deepgram API for speech processing.',
+
+    tags: [
+      'Java',
+      'Spring Boot',
+      'Spring AI',
+      'Groq API',
+      'Deepgram API',
+      'React',
+      'JavaScript',
+      'HTML',
+      'CSS',
+    ],
+
+    repoUrl:
+      'https://github.com/Aamirkhan-04/College-Assistant-Voice-Chatbot',
   },
+
   {
-    id: 'project-two',
+    id: 'student-management-system',
     kind: 'software',
-    title: 'Project Two',
-    subtitle: 'One-line subtitle',
-    category: 'Category Two',
-    poster: '/assets/thumbnails/project-2-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    title: 'Student Management System',
+    subtitle: 'Secure student and academic management REST API',
+    category: 'JAVA / SPRING BOOT',
+
+    poster: '/assets/thumbnails/project-2-1.png',
+
+    description:
+      'A backend REST API built with Java and Spring Boot to manage students, teachers, courses, enrollments, attendance and academic marks. Implements Spring Security, JWT-based authentication and role-based access control for ADMIN, TEACHER and STUDENT. Uses Spring Data JPA, Hibernate and MySQL for database management.',
+
+    tags: [
+      'Java',
+      'Spring Boot',
+      'Spring Data JPA',
+      'Hibernate',
+      'Spring Security',
+      'JWT',
+      'MySQL',
+      'REST API',
+      'Maven',
+    ],
+
+    repoUrl:
+      'https://github.com/Aamirkhan-04/student_management_system',
   },
+
   {
-    id: 'project-three',
+    id: 'note-taker-application',
     kind: 'software',
-    title: 'Project Three',
-    subtitle: 'One-line subtitle',
-    category: 'Category One',
-    poster: '/assets/thumbnails/project-3-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    title: 'Note Taker Application',
+    subtitle: 'MVC-based note management web application',
+    category: 'JAVA WEB',
+
+    poster: '/assets/thumbnails/project-3-1.png',
+
+    description:
+      'A note management web application that allows users to create, view, update and delete notes using Servlet, JSP, Hibernate and MySQL. It follows MVC architecture for clean separation of concerns.',
+
+    tags: [
+      'Java',
+      'Servlet',
+      'JSP',
+      'Hibernate',
+      'MySQL',
+      'MVC',
+    ],
+
+    repoUrl:
+      'https://github.com/Aamirkhan-04/Note-Taker',
   },
+
   {
-    id: 'project-four',
+    id: 'customer-support-crm',
     kind: 'software',
-    title: 'Project Four',
-    subtitle: 'One-line subtitle',
-    category: 'Category Two',
-    poster: '/assets/thumbnails/project-4-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
-  },
-  {
-    id: 'project-five',
-    kind: 'software',
-    title: 'Project Five',
-    subtitle: 'One-line subtitle',
-    category: 'Category One',
-    poster: '/assets/thumbnails/project-5-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
-  },
-  {
-    id: 'project-six',
-    kind: 'software',
-    title: 'Project Six',
-    subtitle: 'One-line subtitle',
-    category: 'Category Two',
-    poster: '/assets/thumbnails/project-6-1.jpg',
-    description: 'Two sentences about what this project does, who it is for and what you did.',
-    tags: ['Tag One', 'Tag Two', 'Tag Three'],
+    title: 'Customer Support CRM',
+    subtitle: 'Customer support and ticket management system',
+    category: 'JAVA / SPRING BOOT',
+
+    poster: '/assets/thumbnails/project-4-1.png',
+
+    description:
+      'A full-stack customer support CRM for managing support tickets, customers and support notes. The backend uses Java, Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate and MySQL, with a React frontend for authentication, ticket management, status updates, search and filtering.',
+
+    tags: [
+      'Java',
+      'Spring Boot',
+      'Spring Security',
+      'JWT',
+      'Spring Data JPA',
+      'Hibernate',
+      'MySQL',
+      'REST API',
+      'React',
+    ],
+
+    repoUrl:
+      'https://github.com/Aamirkhan-04/customer-support-crm',
   },
 ];
 
-/* ───────────── 8. SERVICES & PRICING ───────────── */
+/* ───────────── 8. AREAS OF FOCUS ─────────────
+   No fake pricing. The right-side values are focus-area numbers.
+*/
 export const SERVICES_PRICING = [
-  { id: 'service-1', title: 'Service One', priceLabel: 'Starts from', price: '₹0,000', featured: true },
-  { id: 'service-2', title: 'Service Two', priceLabel: 'Starts from', price: '₹0,000', featured: false },
-  { id: 'service-3', title: 'Service Three', priceLabel: 'From – to', price: '₹0,000 – ₹0,000', featured: false },
-  { id: 'service-4', title: 'Service Four', priceLabel: 'From – to', price: '₹0,000 – ₹0,000', featured: false },
-  { id: 'service-5', title: 'Service Five', priceLabel: 'From – to', price: '₹0,000 – ₹0,000', featured: false },
+  {
+    id: 'focus-1',
+    title: 'Java Full Stack Development',
+    priceLabel: 'FOCUS AREA',
+    price: '01',
+    featured: true,
+  },
+  {
+    id: 'focus-2',
+    title: 'Backend & REST API Development',
+    priceLabel: 'FOCUS AREA',
+    price: '02',
+    featured: false,
+  },
+  {
+    id: 'focus-3',
+    title: 'Frontend–Backend Integration',
+    priceLabel: 'FOCUS AREA',
+    price: '03',
+    featured: false,
+  },
+  {
+    id: 'focus-4',
+    title: 'Authentication & Authorization',
+    priceLabel: 'FOCUS AREA',
+    price: '04',
+    featured: false,
+  },
+  {
+    id: 'focus-5',
+    title: 'Database Design & Integration',
+    priceLabel: 'FOCUS AREA',
+    price: '05',
+    featured: false,
+  },
 ] as const;
 
-/* ───────────── 9. HEADLINE NUMBERS (under hero) ───────────── */
+/* ───────────── 9. HEADLINE NUMBERS ───────────── */
 export const CLIENT_STATS = [
-  { id: 'stat-1', value: 10, suffix: '+', label: 'Stat One' },
-  { id: 'stat-2', value: 5, suffix: '+', label: 'Stat Two' },
-  { id: 'stat-3', value: 3, suffix: '+', label: 'Stat Three' },
+  {
+    id: 'stat-1',
+    value: 4,
+    suffix: '',
+    label: 'Featured Projects',
+  },
+  {
+    id: 'stat-2',
+    value: 6,
+    suffix: '',
+    label: 'Skill Groups',
+  },
+  {
+    id: 'stat-3',
+    value: 1,
+    suffix: '',
+    label: 'Degree Program',
+  },
 ] as const;
-
-/* Derived – do not edit */
-export const WHATSAPP_URL = `https://wa.me/${SITE.phone}?text=${encodeURIComponent(SITE.whatsappMessage)}`;

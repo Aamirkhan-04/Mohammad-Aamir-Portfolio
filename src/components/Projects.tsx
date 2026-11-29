@@ -188,7 +188,11 @@ function ProjectVideoFallback({ project }: { project: Project }) {
 
   return (
     <div ref={ref} className="project-video-fallback" data-video-ready={ready}>
-      <img src={project.poster} alt="" loading="lazy" />
+      <img
+        src={project.poster}
+        alt={`${project.title} project preview`}
+        loading="lazy"
+      />
       {project.videoUrl && (
         <video
           ref={videoRef}
