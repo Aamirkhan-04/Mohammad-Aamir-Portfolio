@@ -50,7 +50,7 @@ export const Services: React.FC = () => {
         <h2
           className="text-3xl md:text-5xl font-black tracking-tight uppercase text-white"
         >
-          SERVICES &amp; PRICING.
+          MY SERVICES.
         </h2>
         <div className="w-12 h-1 bg-[#a31515] mt-2 rounded-full" />
       </div>
@@ -71,28 +71,18 @@ export const Services: React.FC = () => {
                 </span>
 
                 {/* Name + price */}
-                <div className="flex-1 min-w-0 flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
-                  <div className="min-w-0">
-                    <h3 className="font-bold text-sm md:text-xl text-gray-100 group-hover:text-[#ff334b] transition-colors">
-                      {service.title}
-                    </h3>
-                    {featured && (
-                      <span className="glass-chip-red inline-block mt-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full text-white">
-                        Specialty
-                      </span>
-                    )}
-                  </div>
+                {/* Service Name */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-sm md:text-xl text-gray-100 group-hover:text-[#ff334b] transition-colors">
+                    {service.title}
+                  </h3>
 
-                  <div className="md:text-right shrink-0">
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">
-                      {service.priceLabel}
+                  {featured && (
+                    <span className="glass-chip-red inline-block mt-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full text-white">
+                      Specialty
                     </span>
-                    <span className="glass-chip inline-block text-xs md:text-base font-black tabular-nums px-3 py-1 md:px-3.5 rounded-full text-gray-100 group-hover:text-white">
-                      {service.price}
-                    </span>
-                  </div>
+                  )}
                 </div>
-
                 {/* Arrow */}
                 <span
                   aria-hidden="true"
@@ -110,10 +100,6 @@ export const Services: React.FC = () => {
           );
         })}
       </ul>
-
-      <p className="mt-8 w-full max-w-4xl text-center text-[11px] md:text-xs text-gray-500 leading-relaxed z-10">
-        *Final pricing depends on features, complexity, timeline and project scope.
-      </p>
     </section>
   );
 };

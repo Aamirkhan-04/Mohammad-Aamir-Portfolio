@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Stats } from './components/Stats';
@@ -8,14 +9,19 @@ import { Services } from './components/Services';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { VideoModal } from './components/VideoModal';
+// import { VideoModal } from './components/VideoModal';
 import { GlitchLoader } from './components/GlitchLoader';
 import { ParticleField } from './components/ParticleField';
 import { SparkCursor } from './components/SparkCursor';
 import { PORTFOLIO_PROJECTS, SITE } from './data/portfolioData';
 import type { Project } from './data/portfolioData';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+
+const VideoModal = lazy(() =>
+  import('./components/VideoModal').then((module) => ({
+    default: module.VideoModal,
+  }))
+);
 export function App() {
   useEffect(() => {
     document.title = SITE.pageTitle;
@@ -26,11 +32,11 @@ export function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handlePreloaderComplete = () => {
-    setLoading(false);
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-  };
+  setLoading(false);
+  setTimeout(() => {
+    ScrollTrigger.refresh();
+  }, 100);
+};
 
   const handleSelectProject = (project: Project) => {
     setSelectedProject(project);
@@ -92,12 +98,16 @@ export function App() {
       </div>
 
       {/* Video Modal Player */}
-      <VideoModal
-        project={isModalOpen ? selectedProject : null}
-        onClose={handleCloseModal}
-        onNavigate={handleNavigate}
-        onInquire={handleInquire}
-      />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <VideoModal
+            project={selectedProject}
+            onClose={handleCloseModal}
+            onNavigate={handleNavigate}
+            onInquire={handleInquire}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

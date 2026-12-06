@@ -21,7 +21,7 @@ export const HERO = {
     'Building complete web applications by connecting Java-based backend services, databases and responsive user interfaces.',
   primaryButton: 'EXPLORE MY WORK',
   secondaryButton: 'GET IN TOUCH',
-  image: '/assets/hero-red-bg.png',
+  image: '/assets/hero-red-bg.webp',
   imageAlt: 'Portrait of Mohammad Aamir against a red background',
   imagePosition: '69% 20%',
 };
@@ -168,7 +168,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'AI-powered voice and text-based college assistant',
     category: 'AI / FULL STACK',
 
-    poster: '/assets/thumbnails/project-1-1.png',
+    poster: '/assets/thumbnails/project-1-1.webp',
 
     description:
       'An AI-powered college assistant that supports voice and text interaction. It uses Java, Spring Boot and Spring AI with Groq API for intelligent responses and Deepgram API for speech processing.',
@@ -196,7 +196,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'Secure student and academic management REST API',
     category: 'JAVA / SPRING BOOT',
 
-    poster: '/assets/thumbnails/project-2-1.png',
+    poster: '/assets/thumbnails/project-2-1.webp',
 
     description:
       'A backend REST API built with Java and Spring Boot to manage students, teachers, courses, enrollments, attendance and academic marks. Implements Spring Security, JWT-based authentication and role-based access control for ADMIN, TEACHER and STUDENT. Uses Spring Data JPA, Hibernate and MySQL for database management.',
@@ -224,7 +224,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'MVC-based note management web application',
     category: 'JAVA WEB',
 
-    poster: '/assets/thumbnails/project-3-1.png',
+    poster: '/assets/thumbnails/project-3-1.webp',
 
     description:
       'A note management web application that allows users to create, view, update and delete notes using Servlet, JSP, Hibernate and MySQL. It follows MVC architecture for clean separation of concerns.',
@@ -249,7 +249,7 @@ export const PORTFOLIO_PROJECTS: Project[] = [
     subtitle: 'Customer support and ticket management system',
     category: 'JAVA / SPRING BOOT',
 
-    poster: '/assets/thumbnails/project-4-1.png',
+    poster: '/assets/thumbnails/project-4-1.webp',
 
     description:
       'A full-stack customer support CRM for managing support tickets, customers and support notes. The backend uses Java, Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate and MySQL, with a React frontend for authentication, ticket management, status updates, search and filtering.',

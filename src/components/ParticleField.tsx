@@ -198,8 +198,16 @@ export const ParticleField: React.FC = () => {
     let lastFrameTime = startTime;
     let animId = 0;
 
+    let lastRenderTime = 0;
+    const frameInterval = isMobile ? 1000 / 30 : 0;
+
     const render = (now: number) => {
-      animId = requestAnimationFrame(render);
+      if (frameInterval && now - lastRenderTime < frameInterval) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+
+      lastRenderTime = now;
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
 
@@ -226,10 +234,15 @@ export const ParticleField: React.FC = () => {
       if (containerRef.current && !containerRef.current.hasAttribute('data-scene-ready')) {
         containerRef.current.setAttribute('data-scene-ready', 'true');
       }
+      animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
-
+    if (reduced) {
+      renderer.render(scene, camera);
+      el.setAttribute('data-scene-ready', 'true');
+    } else {
+      animId = requestAnimationFrame(render);
+    }
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);

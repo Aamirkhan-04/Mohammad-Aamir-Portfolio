@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { gsap } from 'gsap';
@@ -105,9 +105,29 @@ export const Hero: React.FC = () => {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [mobile, setMobile] = useState(false);
 
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const copy = copyRef.current;
+
+    if (!section || !copy) return;
+
+    const w = section.clientWidth;
+    const h = section.clientHeight;
+    const layout = plateLayout(w, h);
+
+    const top = layout.top + layout.height + Math.min(h * 0.02, 16);
+
+    Object.assign(copy.style, {
+      left: `${layout.left}px`,
+      top: `${layout.mobile ? top : layout.top}px`,
+      width: `${layout.width}px`,
+      height: `${layout.mobile ? Math.max(h - top - h * 0.03, 180) : layout.height}px`,
+    });
+  }, []);
+
   useRevealOnScroll(
     sectionRef as React.RefObject<HTMLElement>,
-    '[data-hero-copy] > span, [data-hero-copy] > h1, [data-hero-copy] > div, [data-hero-copy] > p'
+    '[data-hero-copy] > span, [data-hero-copy] > div, [data-hero-copy] > p'
   );
 
   useEffect(() => setWebgl(hasWebGL()), []);
@@ -520,7 +540,7 @@ export const Hero: React.FC = () => {
       /* idle: rebuild geometry periodically so the central crack breathes */
       idleClock += dt;
       const displaced = shards.some((s) => s.x.position !== 0 || s.y.position !== 0);
-      if (!reduceMotion && dragIndex < 0 && !displaced && idleClock > 0.25 && sp < 0.02) {
+      if (!reduceMotion && dragIndex < 0 && !displaced && idleClock > 2.0 && sp < 0.02) {
         idleClock = 0;
         buildShards();
       }

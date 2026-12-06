@@ -201,7 +201,7 @@ function ProjectVideoFallback({ project }: { project: Project }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onPlaying={() => setReady(true)}
           aria-label={project.title}
         />
@@ -372,7 +372,9 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         project: proj,
         mesh,
         mat,
+        thumbUrls: getThumbnails(proj),
         thumbs: [] as THREE.Texture[],
+        thumbLoading: [] as boolean[],
         thumbIdx: 0,
         video: null as HTMLVideoElement | null,
         videoTex: null as THREE.VideoTexture | null,
@@ -386,26 +388,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         cleanupVideo: () => { },
       };
 
-      getThumbnails(proj).forEach((url, tIdx) => {
-        texLoader.load(url, (tex) => {
-          tex.minFilter = THREE.LinearFilter;
-          tex.generateMipmaps = false;
-          state.thumbs[tIdx] = tex;
-          if (!state.videoTex && tIdx === 0) {
-            mat.uniforms.map.value = tex;
-            fitUv(mat, tex.image.width, tex.image.height);
-            mat.uniforms.uReady.value = 1;
-          }
-        });
-      });
-
       if (proj.videoUrl) {
         const video = document.createElement('video');
         video.muted = true;
         video.loop = true;
         video.playsInline = true;
         video.autoplay = false;
-        video.preload = 'metadata';
+        video.preload = 'none';
         video.setAttribute('playsinline', '');
         video.setAttribute('muted', '');
         video.src = encodeURI(proj.videoUrl);
@@ -453,6 +442,34 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       return state;
     });
 
+    const loadThumbnail = (card: (typeof cards)[number], index: number) => {
+      const url = card.thumbUrls[index];
+
+      if (!url || card.thumbs[index] || card.thumbLoading[index]) return;
+
+      card.thumbLoading[index] = true;
+
+      texLoader.load(
+        url,
+        (tex) => {
+          tex.minFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          card.thumbs[index] = tex;
+          card.thumbLoading[index] = false;
+
+          if (!card.videoTex && card.thumbIdx === index) {
+            card.mat.uniforms.map.value = tex;
+            fitUv(card.mat, tex.image.width, tex.image.height);
+            card.mat.uniforms.uReady.value = 1;
+          }
+        },
+        undefined,
+        () => {
+          card.thumbLoading[index] = false;
+        }
+      );
+    };
+
     let viewW = 1;
     let viewH = 1;
     let gridInfo: ReturnType<typeof computeGridCells> | null = null;
@@ -472,7 +489,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     let scrollTarget = 0;
     let scrollCurrent = 0;
     let isSectionIntersecting = false;
-    // Declared before any handler that references it (was declared later in the original).
+   
     let frustumCheckTimer = 0;
 
     const onScroll = () => {
@@ -495,9 +512,14 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     const io = new IntersectionObserver(
       ([entry]) => {
         isSectionIntersecting = entry.isIntersecting;
-        if (!isSectionIntersecting) stopAllVideos();
+
+        if (isSectionIntersecting) {
+          cards.forEach((card) => loadThumbnail(card, 0));
+        } else {
+          stopAllVideos();
+        }
       },
-      { rootMargin: '250px' }
+      { rootMargin: '500px' }
     );
     io.observe(canvasWrap);
 
@@ -668,8 +690,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         c.mat.uniforms.uOpacity.value = prog.opacity;
         c.mesh.visible = prog.opacity > 0.001;
 
-        if (!c.videoTex && c.thumbs.length > 1) {
+        if (!c.videoTex && c.thumbUrls.length > 1) {
           const tIdx = Math.floor((cycleTime + idx * 0.7) / 2.4) % 3;
+
+          if (!c.thumbs[tIdx]) {
+            loadThumbnail(c, tIdx);
+          }
+
           if (tIdx !== c.thumbIdx && c.thumbs[tIdx]) {
             c.thumbIdx = tIdx;
             c.mat.uniforms.map.value = c.thumbs[tIdx];
