@@ -216,7 +216,7 @@ export const About: React.FC = () => {
         {/* Left column */}
         <div className="lg:col-span-7 flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <span className="text-[#a31515] font-bold uppercase text-sm md:text-base tracking-[0.2em]">
+            <span className="text-[#ff334b] font-bold uppercase text-sm md:text-base tracking-[0.2em]">
               {ABOUT.eyebrow}
             </span>
             <h2

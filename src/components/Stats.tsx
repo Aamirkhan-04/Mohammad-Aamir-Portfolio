@@ -169,28 +169,34 @@ export const Stats: React.FC = () => {
 
         <dl className="relative z-10 m-0 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/20">
           {CLIENT_STATS.map((stat) => (
-            <div key={stat.id} data-value={stat.value} className="stat-item px-6 py-12 md:px-8 md:py-20 lg:px-10">
-              {/* label comes first in the DOM (dt before dd); flex-col-reverse puts the figure on top */}
-              <div className="stat-cq flex flex-col-reverse gap-6">
-                <dt className="stat-label text-sm md:text-base font-semibold uppercase tracking-[0.16em] leading-snug text-gray-300">
-                  {stat.label}
-                </dt>
-                <dd className="m-0">
-                  <span className="sr-only">
-                    {stat.value}
-                    {stat.suffix}
+            <div
+              key={stat.id}
+              data-value={stat.value}
+              className="stat-item stat-cq flex flex-col-reverse gap-6 px-6 py-12 md:px-8 md:py-20 lg:px-10"
+            >
+              <dt className="stat-label text-sm md:text-base font-semibold uppercase tracking-[0.16em] leading-snug text-gray-300">
+                {stat.label}
+              </dt>
+
+              <dd className="m-0">
+                <span className="sr-only">
+                  {stat.value}
+                  {stat.suffix}
+                </span>
+
+                <div aria-hidden="true" className="stat-fig font-black uppercase text-white">
+                  <span className="relative inline-block">
+                    <span className="invisible">{stat.value}</span>
+                    <span className="stat-num absolute right-0 top-0">{stat.value}</span>
                   </span>
-                  <div aria-hidden="true" className="stat-fig font-black uppercase text-white">
-                    {/* the hidden copy reserves the final width so nothing reflows while counting; live digits sit flush right so the suffix always hugs them */}
-                    <span className="relative inline-block">
-                      <span className="invisible">{stat.value}</span>
-                      <span className="stat-num absolute right-0 top-0">{stat.value}</span>
-                    </span>
-                    <span className="stat-suffix">{stat.suffix}</span>
-                  </div>
-                  <div className="stat-bar mt-6 w-12 h-1 bg-[#a31515] rounded-full origin-left" aria-hidden="true" />
-                </dd>
-              </div>
+                  <span className="stat-suffix">{stat.suffix}</span>
+                </div>
+
+                <div
+                  className="stat-bar mt-6 w-12 h-1 bg-[#a31515] rounded-full origin-left"
+                  aria-hidden="true"
+                />
+              </dd>
             </div>
           ))}
         </dl>
