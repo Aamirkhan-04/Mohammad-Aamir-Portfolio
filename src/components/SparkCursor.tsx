@@ -61,8 +61,7 @@ export const SparkCursor: React.FC = () => {
     const canvas = canvasRef.current;
     if (
       !canvas ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !window.matchMedia('(pointer: fine)').matches
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       return;
     }
@@ -140,7 +139,6 @@ export const SparkCursor: React.FC = () => {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (prevX < -999) {
