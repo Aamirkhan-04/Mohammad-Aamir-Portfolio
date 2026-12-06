@@ -35,7 +35,7 @@ export const LOADER = {
 /* ───────────── 4. ABOUT ───────────── */
 export const ABOUT = {
   eyebrow: 'B.SC. IT STUDENT · JAVA FULL STACK DEVELOPMENT',
-  portrait: '/media/profile.png',
+  portrait: '/media/profile.webp',
   portraitAlt: 'Portrait of Mohammad Aamir',
   portraitCaption: 'JAVA FULL STACK DEVELOPER',
 
